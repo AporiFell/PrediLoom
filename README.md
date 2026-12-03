@@ -67,3 +67,7 @@ candidates = [matrix.ids[i] for i in indices(remaining(matrix.all, batch.questio
 - [共享计算](docs/pl02/SHARED_COMPUTATION_REPORT.md) · [约束传播](docs/pl02/CONSTRAINT_PROPAGATION_REPORT.md) · [自适应预算](docs/pl02/ADAPTIVE_BUDGET_REPORT.md)
 
 运行 `./scripts/reproduce_pl02.sh /tmp/pl02-check` 复现。历史 PL-01 结果位于 `results/pl01/`，PL-02 产物位于 `results/pl02/`，冻结配置与哈希锁位于 [评价锁](config/PL02_EVALUATION_LOCK.json)。
+
+## PL-03 · 实际证据查询组合
+
+[PL-03 综合报告](docs/pl03/PL03_REPORT.md) 区分能力筛选、有限二元识别和视觉证据覆盖。以固定版本的离线算法测量真实查询依赖和证据复用。逐项收据及策略结果在 `results/pl03/`，复现入口是 `scripts/reproduce_pl03.sh`。
