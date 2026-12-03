@@ -2,6 +2,8 @@
 
 ## 总览与理论基础
 
+- [阶段冻结与研究状态](../RESEARCH_STATUS.md)
+- [接口清单与模块分层](INTERFACES.md)
 - [PL-01 数学模型](overview/FORMULATION.md)
 - [相关研究与创新边界](overview/RELATED_WORK.md)
 - [适用领域与 VisuReach 参考审计](overview/DOMAIN_APPLICABILITY_REPORT.md)

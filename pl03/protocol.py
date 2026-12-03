@@ -19,7 +19,11 @@ def load_protocol():
 
 def write_json(output, name, data):
     output.mkdir(parents=True, exist_ok=True)
-    (output / name).write_text(json.dumps(data, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n")
+    (output / name).write_text(
+        json.dumps(data, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
 
 
 @dataclass(frozen=True)

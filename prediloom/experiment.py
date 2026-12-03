@@ -143,7 +143,11 @@ def run_tradeoffs(get_timing):
 
 
 def dump(output, name, data):
-    (output / name).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    (output / name).write_text(
+        json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
 
 
 def main():
