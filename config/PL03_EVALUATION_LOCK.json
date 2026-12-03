@@ -1,0 +1,252 @@
+{
+  "organized_main": "485953c8422e55e4e8a4138bb1fcb998e05a243f",
+  "pl02_commit": "027e5816d79013b97c5e7972d5b4a8e58f5466ab",
+  "source_commits": {
+    "evidenweft_stage18": "6966b1980f04a566a1e9aa407c7de8a61a8b273a",
+    "visureach_stage18": "b049a43312c9ee799ba8263cfb1cd8ba1767e9db",
+    "directory": "4b600cc0aa31244098024da4d2c570424f2acfec"
+  },
+  "history": {
+    "config/PL02_EVALUATION_LOCK.json": "161f301df36465a7ac2485e62e1e7bde60f278f915725f7083367a4e8634e8f5",
+    "data/pl01/visureach_capabilities.json": "0bd19d3258cf3cb8a5f3632ff0606e83b3207a9ff9ef5c2f58a40f1a6fbb98a1",
+    "data/pl02/visureach_stage18_pl02.json": "0e22fc8b39a645e774b5cead267aef9e783c2774b3c4fc98eda45c5c9101ba70",
+    "results/pl01/adaptive.json": "73ac883f217d61125ceab550820248f119d16862d9d02fb9d4b12d30253d3567",
+    "results/pl01/budget_curves.csv": "116d20e8e39e7535742ebffd554e6b03f4ed0c4aa96df5f08c1f6b8d8eb62ee4",
+    "results/pl01/budget_thresholds.csv": "5fe55708df7af999241ccdf44522176a6272d83a5a13c67ed3fef66ed6b46a5f",
+    "results/pl01/domain_sensitivity.json": "dd43c38e3967dbed244b17dd9fdb9588fd435e1a0f7d15961c91c5c74d55eda4",
+    "results/pl01/equal_cost.json": "50895a538ae9275df3b2e2d4ce029adebde4c70f9955053b2a7014f6a679a3ca",
+    "results/pl01/exact.json": "7a08c62e1a807595962538c890d40a3213b38f35bc9ecd74eb9d509d5a9eecb0",
+    "results/pl01/objectives.json": "10ffdf6f921976e3d6c0fecd6391d0220b7587c69e5997c1bf018368d2e9380d",
+    "results/pl01/panels.json": "faf35e4bdc165cad5772d26a951dd5c5804919b623de978dfd5d3f5b1fe7e9e4",
+    "results/pl01/primary.json": "d2168f980759c9b22c54be61f676e30e877715bc17b70e3d87aab0e9e0df678a",
+    "results/pl01/query_budget.png": "ec98f3a072f80a59f7515b8dc6ed78bbb051b9a940f191a413995be6fcf43ae2",
+    "results/pl01/timings.csv": "cdc77b969cc7a3ad765b179ce60afe7a33925e0fea64fb19065128530361a565",
+    "results/pl01/uncertainty.json": "14516fc29b7920257a7fd20e63ecec3111c7e79b5d6863a3ccfdd680558a4232",
+    "results/pl02/budget.json": "963d128ed866b04447026befdc1903b5d17fb74241f38de8eaf51d94222bb6cd",
+    "results/pl02/constraints.json": "747c35da2bcb2855e2768550ad80f7780a37a8134e6e26f93ef1e93bd71bb6f0",
+    "results/pl02/cost.json": "11946db6aab42383bb8b0a6d584f3a6ef103521d1a838a91aa771520e1048e61",
+    "results/pl02/filtering.json": "6bacca5b2dbc91310727e6ad39806e3a85bf760b50c11ef70073dfca012cf058",
+    "results/pl02/joint.json": "5e523cc606bf2143657cd9eb523794fe4bf536e43512f8e8dad576dc77ffe615",
+    "results/pl02/registration.json": "ca15fee60a5c9f79f4e61b8160b2cc0f17d0ba539b47b8f7afe40af129f8a245",
+    "results/pl02/vision.json": "9e75cb7e98a0ae8db38d55c5757bd43d210b6584f6c839749cc45d218aaa8a03"
+  },
+  "cases": [
+    {
+      "id": "V01",
+      "fixture": "approach-00",
+      "frames": [
+        7,
+        13,
+        19
+      ],
+      "need": "localized_displacement",
+      "goals": [
+        "distance",
+        "group_em",
+        "reference"
+      ],
+      "explanations": [
+        "localized motion",
+        "only image shift",
+        "unsupported"
+      ],
+      "expected_direction": "approach"
+    },
+    {
+      "id": "V02",
+      "fixture": "together-00",
+      "frames": [
+        7,
+        13,
+        19
+      ],
+      "need": "co_motion",
+      "goals": [
+        "group_em",
+        "group_ml",
+        "reference",
+        "evolution"
+      ],
+      "explanations": [
+        "co-moving pair",
+        "separating pair",
+        "unsupported"
+      ]
+    },
+    {
+      "id": "V03",
+      "fixture": "depart-00",
+      "frames": [
+        7,
+        13,
+        19
+      ],
+      "need": "separation",
+      "goals": [
+        "distance",
+        "group_em",
+        "group_ml",
+        "reference",
+        "evolution"
+      ],
+      "explanations": [
+        "separating pair",
+        "co-moving pair",
+        "unsupported"
+      ],
+      "expected_direction": "separation"
+    },
+    {
+      "id": "V04",
+      "fixture": "camera-00",
+      "frames": [
+        7,
+        13,
+        19
+      ],
+      "need": "view_shift",
+      "goals": [
+        "image_shift",
+        "reference",
+        "group_em"
+      ],
+      "explanations": [
+        "global image motion",
+        "local motion relative to reference",
+        "both or unsupported"
+      ]
+    },
+    {
+      "id": "V05",
+      "fixture": "parallax-00",
+      "frames": [
+        7,
+        13,
+        19
+      ],
+      "need": "view_and_local",
+      "goals": [
+        "image_shift",
+        "reference",
+        "group_em",
+        "group_ml"
+      ],
+      "explanations": [
+        "global image motion alone",
+        "global and local motion",
+        "unsupported"
+      ]
+    },
+    {
+      "id": "V06",
+      "fixture": "pulse-00",
+      "frames": [
+        5,
+        14,
+        25
+      ],
+      "need": "endpoint_and_interior",
+      "goals": [
+        "raster_em",
+        "raster_ml",
+        "raster_el"
+      ],
+      "explanations": [
+        "all equal",
+        "transient",
+        "persistent",
+        "other"
+      ],
+      "expected_partition": "transient"
+    },
+    {
+      "id": "V07",
+      "fixture": "quiet-10",
+      "frames": [
+        5,
+        14,
+        25
+      ],
+      "need": "texture_and_temporal_support",
+      "goals": [
+        "distance",
+        "reference",
+        "raster_em",
+        "raster_el"
+      ],
+      "explanations": [
+        "same sampled rasters",
+        "unresolved motion"
+      ],
+      "expected_partition": "all_equal"
+    },
+    {
+      "id": "V08",
+      "fixture": "occlude-00",
+      "frames": [
+        16,
+        23,
+        30
+      ],
+      "need": "occlusion_and_missing_links",
+      "goals": [
+        "group_em",
+        "group_ml",
+        "reference",
+        "evolution"
+      ],
+      "explanations": [
+        "supported discrete route",
+        "change with missing support",
+        "unsupported"
+      ]
+    }
+  ],
+  "budgets": [
+    1,
+    2,
+    3,
+    4,
+    6
+  ],
+  "binary_budgets": [
+    1,
+    2,
+    3
+  ],
+  "stationary_roi_xyxy": [
+    40,
+    75,
+    315,
+    145
+  ],
+  "timed_replays": 3,
+  "policy": "Exact maximum declared goal coverage for C with tie breaks by planned new operation weights, calls and fixed action order; no learned priors or truth during planning.",
+  "declared_action_order": [
+    "r0_em",
+    "r3_em",
+    "r3_ml",
+    "r4_em",
+    "r4_ml",
+    "e_r3",
+    "phase_em",
+    "raster_em",
+    "raster_ml",
+    "raster_el"
+  ],
+  "operation_weights": {
+    "decode": 3,
+    "tracks": 3,
+    "groups": 2,
+    "reference": 3,
+    "r3": 1,
+    "r4": 1,
+    "r0": 2,
+    "phase": 2,
+    "witness": 4,
+    "join": 1,
+    "raster": 1
+  },
+  "required_geometry": "Both support centroids in declared image strip at both source addresses; E requires an exact three-address route, with both segment observations scoped even if chain is later not found.",
+  "verification": "Qualified local group evidence is evidence in image space. Exact duplicate raster comparisons are identity of observed samples only. None of these facts excludes a broad physical hypothesis."
+}

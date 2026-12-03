@@ -22,7 +22,11 @@ def read_lock():
 
 def dump(out, name, data):
     out.mkdir(parents=True, exist_ok=True)
-    (out / name).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
+    (out / name).write_text(
+        json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
 
 
 def guarded_design(matrix, pool, budget, *, active=None, objective="pairs", eval_cap=None):

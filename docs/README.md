@@ -2,6 +2,8 @@
 
 ## 总览与理论基础
 
+- [阶段冻结与研究状态](../RESEARCH_STATUS.md)
+- [接口清单与模块分层](INTERFACES.md)
 - [PL-01 数学模型](overview/FORMULATION.md)
 - [相关研究与创新边界](overview/RELATED_WORK.md)
 - [适用领域与 VisuReach 参考审计](overview/DOMAIN_APPLICABILITY_REPORT.md)
@@ -23,3 +25,11 @@
 - [PL-02 共享计算与真实离线成本](pl02/SHARED_COMPUTATION_REPORT.md)
 - [PL-02 约束传播与消歧](pl02/CONSTRAINT_PROPAGATION_REPORT.md)
 - [PL-02 预算预测及重组](pl02/ADAPTIVE_BUDGET_REPORT.md)
+
+## PL-03
+
+- [综合报告及复现](pl03/PL03_REPORT.md)
+- [实际证据查询形式化](pl03/REAL_QUERY_FORMULATION.md)
+- [能力与成本](pl03/CAPABILITY_AND_COST_REPORT.md)
+- [查询组合对照](pl03/QUERY_COMBINATION_REPORT.md)
+- [适用边界](pl03/APPLICABILITY_BOUNDARY_REPORT.md)
