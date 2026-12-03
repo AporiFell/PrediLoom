@@ -1,0 +1,20 @@
+{
+  "scope": "Stage 18 families and outputs, conditioned on lawful source scope and valid operands. Binary support means the family can provide this output in reasonably qualified circumstances. A missing observation does not change support.",
+  "predicates": [
+    "paired_native_source_time_addresses",
+    "measured_two_point_distance_change",
+    "coherent_lk_sift_group_relation",
+    "validated_reference_compensated_group_relation",
+    "witnessed_discrete_evolution",
+    "exact_native_original_attachment",
+    "roi_and_time_refinement"
+  ],
+  "rows": [
+    {"id":"R0", "support":[1,1,0,0,0,0,0], "success_probability":null, "entry":"evidence_routes/local_relation or relation_figure2 (C/D)", "condition":"near route; forward-backward LK; enough static support; measured distance delta; independent R0 root", "source":"EvidenWeft research/cloud-cr01/relation.py:fit_point_support; research/stage18/candidate.py:relations"},
+    {"id":"R3", "support":[1,0,1,0,0,0,0], "success_probability":null, "entry":"evidence_routes/local_relation or relation_figure2 (C/D)", "condition":"active motion, coherent point groups that meet local gates and acceptable relation geometry", "source":"EvidenWeft research/cloud-cr02/structure.py:source_tracks,describe_groups; research/cloud-cr02/measure.py:relation_rows"},
+    {"id":"R4", "support":[1,0,1,1,0,0,0], "success_probability":null, "entry":"evidence_routes/local_relation or relation_figure2 (C/D)", "condition":"shares coherent inputs with R3; reference validation and scoped applicability needed for compensation; may emit unresolved image-plane rows", "source":"EvidenWeft research/cloud-cr02/structure.py:reference_model,local_reference; research/cloud-cr02/measure.py:relation_rows"},
+    {"id":"E", "support":[1,0,0,0,1,0,0], "success_probability":null, "entry":"evidence_routes/relation_evolution (D)", "condition":"near/long routes; compatible R3 or R4 observations at exact PTS; shared point support and measured intermediate rasters", "source":"EvidenWeft research/cloud-cr03/evolution.py:witness_pair,shared_paths,build; VisuReach video_observer_offline060/navigation_links.js:installNavigationLinks"},
+    {"id":"native_delivery", "support":[0,0,0,0,0,1,0], "success_probability":null, "entry":"delivery_request (A/B/C/D)", "condition":"bound authorized source, valid original PTS, purpose/image-route gates; one source address per attachment", "source":"VisuReach video_observer_offline060/index.js (delivery_request)"},
+    {"id":"AMR_refine", "support":[1,0,0,0,0,0,1], "success_probability":null, "entry":"amr_refine (optional A2)", "condition":"source-bound plan and node; valid interior PTS or in-bound native ROI; returned measurements scoped, images empty", "source":"VisuReach research/amr/index.mjs (amr_refine)"}
+  ]
+}

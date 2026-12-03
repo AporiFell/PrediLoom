@@ -1,0 +1,137 @@
+{
+  "pl01_commit": "afaab32c1e6407be178574f7f143224551bf90b6",
+  "pl01_sha256": {
+    "results/adaptive.json": "73ac883f217d61125ceab550820248f119d16862d9d02fb9d4b12d30253d3567",
+    "results/budget_curves.csv": "116d20e8e39e7535742ebffd554e6b03f4ed0c4aa96df5f08c1f6b8d8eb62ee4",
+    "results/budget_thresholds.csv": "5fe55708df7af999241ccdf44522176a6272d83a5a13c67ed3fef66ed6b46a5f",
+    "results/domain_sensitivity.json": "dd43c38e3967dbed244b17dd9fdb9588fd435e1a0f7d15961c91c5c74d55eda4",
+    "results/equal_cost.json": "50895a538ae9275df3b2e2d4ce029adebde4c70f9955053b2a7014f6a679a3ca",
+    "results/exact.json": "7a08c62e1a807595962538c890d40a3213b38f35bc9ecd74eb9d509d5a9eecb0",
+    "results/objectives.json": "10ffdf6f921976e3d6c0fecd6391d0220b7587c69e5997c1bf018368d2e9380d",
+    "results/panels.json": "faf35e4bdc165cad5772d26a951dd5c5804919b623de978dfd5d3f5b1fe7e9e4",
+    "results/primary.json": "d2168f980759c9b22c54be61f676e30e877715bc17b70e3d87aab0e9e0df678a",
+    "results/query_budget.png": "ec98f3a072f80a59f7515b8dc6ed78bbb051b9a940f191a413995be6fcf43ae2",
+    "results/timings.csv": "cdc77b969cc7a3ad765b179ce60afe7a33925e0fea64fb19065128530361a565",
+    "results/uncertainty.json": "14516fc29b7920257a7fd20e63ecec3111c7e79b5d6863a3ccfdd680558a4232",
+    "data/visureach_capabilities.json": "0bd19d3258cf3cb8a5f3632ff0606e83b3207a9ff9ef5c2f58a40f1a6fbb98a1"
+  },
+  "joint": {
+    "objectives": [
+      "pairs",
+      "worst",
+      "unique",
+      "entropy"
+    ],
+    "budget": 5,
+    "widths": [
+      1,
+      3
+    ],
+    "holdout_seeds": [
+      86501,
+      95747
+    ]
+  },
+  "cost": {
+    "seeds": [
+      58699,
+      79301
+    ],
+    "cases": [
+      "sparse-shared",
+      "sparse-separate",
+      "dense-shared",
+      "sparse-failure"
+    ],
+    "candidates": 12,
+    "predicates": 5,
+    "max_questions": 3,
+    "caps": [
+      3,
+      6,
+      10,
+      16
+    ],
+    "costs": {
+      "call": 1,
+      "independent_predicate": 3,
+      "shared_root": 4,
+      "derive": 1,
+      "round": 2
+    }
+  },
+  "constraints": {
+    "seeds": [
+      19379,
+      42709,
+      71843
+    ],
+    "missing": [
+      0.25,
+      0.55
+    ],
+    "budget": 3,
+    "rule_mismatch_probability": 0.2
+  },
+  "adaptive": {
+    "seeds": [
+      59771,
+      89021
+    ],
+    "budgets": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "widths": [
+      1,
+      2,
+      3
+    ],
+    "quality_targets": [
+      2,
+      4
+    ],
+    "max_rounds": [
+      1,
+      2,
+      3
+    ],
+    "min_marginal_gain": 0.12
+  },
+  "domain": {
+    "evidenweft_stage18": "6966b1980f04a566a1e9aa407c7de8a61a8b273a",
+    "visureach_stage18": "b049a43312c9ee799ba8263cfb1cd8ba1767e9db",
+    "directory": "4b600cc0aa31244098024da4d2c570424f2acfec",
+    "evidenweft_stage19": "0d82df20b56cfb677b93774154954e7bf9ba3628",
+    "visureach_stage19": "b2b67c0a24263f37cc690bda3d4c479ade2ef77b"
+  },
+  "vision": {
+    "fixture_cases": [
+      "approach-12",
+      "parallax-12",
+      "quiet-10"
+    ],
+    "repeat": 3,
+    "profiles": {
+      "r3": [
+        "R3"
+      ],
+      "r4": [
+        "R4"
+      ],
+      "joint": [
+        "R3",
+        "R4"
+      ],
+      "all": [
+        "R0",
+        "R3",
+        "R4",
+        "E"
+      ]
+    }
+  }
+}
