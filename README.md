@@ -82,3 +82,7 @@ python -m unittest discover -s tests -v
 - **PL-01 有限二元识别**：[综合结论](docs/pl01/PL01_REPORT.md) · [谓词表达](docs/pl01/PREDICATE_DESIGN_REPORT.md) · [联合优化](docs/pl01/JOINT_OPTIMIZATION_REPORT.md) · [查询预算](docs/pl01/QUERY_BUDGET_REPORT.md) · [分批交互](docs/pl01/ADAPTIVITY_REPORT.md) · [不确定性](docs/pl01/UNCERTAINTY_REPORT.md)（产物：`results/pl01/`）
 - **PL-02 查询成本与约束消歧**：[PL-02 综合报告](docs/pl02/PL02_REPORT.md) · [联合优化复核](docs/pl02/JOINT_OPTIMIZATION_REVIEW.md) · [查询成本](docs/pl02/QUERY_COST_REPORT.md) · [共享计算](docs/pl02/SHARED_COMPUTATION_REPORT.md) · [约束传播](docs/pl02/CONSTRAINT_PROPAGATION_REPORT.md) · [自适应预算](docs/pl02/ADAPTIVE_BUDGET_REPORT.md)（评价锁：[PL02_EVALUATION_LOCK.json](config/PL02_EVALUATION_LOCK.json)，产物：`results/pl02/`）
 - **PL-03 实际证据查询组合**：[PL-03 综合报告](docs/pl03/PL03_REPORT.md) · [实际证据查询形式化](docs/pl03/REAL_QUERY_FORMULATION.md) · [能力与成本](docs/pl03/CAPABILITY_AND_COST_REPORT.md) · [查询组合对照](docs/pl03/QUERY_COMBINATION_REPORT.md) · [适用边界](docs/pl03/APPLICABILITY_BOUNDARY_REPORT.md)（评价锁：[PL03_EVALUATION_LOCK.json](config/PL03_EVALUATION_LOCK.json)，产物：`results/pl03/`）
+
+## 许可协议
+
+本项目采用 [MIT License](LICENSE)。
