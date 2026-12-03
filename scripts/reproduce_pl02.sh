@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 output=${1:-results/pl02}
 mode=${2:-synthetic}
 python_bin=${PL02_PYTHON:-python3}
 if [[ "$mode" != synthetic && "$mode" != --vision ]]; then
-  printf '%s\n' 'Usage: ./reproduce_pl02.sh [output-directory] [--vision]' >&2
+  printf '%s\n' 'Usage: ./scripts/reproduce_pl02.sh [output-directory] [--vision]' >&2
   exit 2
 fi
 "$python_bin" -m unittest discover -s tests -v

@@ -18,7 +18,7 @@ def filter_capabilities(rows, required, excluded):
 
 
 def run():
-    data = json.loads((ROOT / "data/visureach_stage18_pl02.json").read_text())
+    data = json.loads((ROOT / "data/pl02/visureach_stage18_pl02.json").read_text())
     names = data["predicates"]
     results = []
     for must, must_not in (

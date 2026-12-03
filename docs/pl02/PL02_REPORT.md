@@ -6,8 +6,8 @@
 
 阶段十八的能力目录、实际工具注册及 R0、R3、R4、E 映射均已核查。三个受控视频的实跑表明，R3+R4 可共享原图、点跟踪和连贯分组。两个有关系输出的面板比两次冷批处理快约 **37.6%** 和 **43.9%**，逐根输出相同。该结果适用于所测离线关系支路；真实问答时延和任务效用尚未测量。能力表与任务约束都已知时，直接过滤可返回所有兼容能力。
 
-[联合优化](JOINT_OPTIMIZATION_REVIEW.md) · [查询成本](QUERY_COST_REPORT.md) · [共享计算](SHARED_COMPUTATION_REPORT.md) · [约束传播](CONSTRAINT_PROPAGATION_REPORT.md) · [自适应预算](ADAPTIVE_BUDGET_REPORT.md) · [领域适用性](DOMAIN_APPLICABILITY_REPORT.md) · [评价锁](PL02_EVALUATION_LOCK.json)
+[联合优化](JOINT_OPTIMIZATION_REVIEW.md) · [查询成本](QUERY_COST_REPORT.md) · [共享计算](SHARED_COMPUTATION_REPORT.md) · [约束传播](CONSTRAINT_PROPAGATION_REPORT.md) · [自适应预算](ADAPTIVE_BUDGET_REPORT.md) · [领域适用性](../overview/DOMAIN_APPLICABILITY_REPORT.md) · [评价锁](../../config/PL02_EVALUATION_LOCK.json)
 
 ## 复现
 
-从仓库根目录运行 `./reproduce_pl02.sh /tmp/pl02-check`，执行测试和标准库实验。实际离线测量另外使用 Node、FFmpeg/FFprobe 和 `requirements-pl02-vision.txt` 中的 Python 依赖。使用已安装依赖的解释器运行 `PL02_PYTHON=/path/to/python ./reproduce_pl02.sh /tmp/pl02-vision-check --vision`。脚本按评价锁导出三个 Git 提交到临时目录。原始 PL-01 结果及能力表哈希随每次运行核验。
+从仓库根目录运行 `./scripts/reproduce_pl02.sh /tmp/pl02-check`，执行测试和标准库实验。实际离线测量另外使用 Node、FFmpeg/FFprobe 和 `requirements/pl02-vision.txt` 中的 Python 依赖。使用已安装依赖的解释器运行 `PL02_PYTHON=/path/to/python ./scripts/reproduce_pl02.sh /tmp/pl02-vision-check --vision`。脚本按评价锁导出三个 Git 提交到临时目录。原始 PL-01 结果及能力表哈希随每次运行核验。
