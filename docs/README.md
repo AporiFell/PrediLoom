@@ -26,7 +26,7 @@
 - [PL-02 约束传播与消歧](pl02/CONSTRAINT_PROPAGATION_REPORT.md)
 - [PL-02 预算预测及重组](pl02/ADAPTIVE_BUDGET_REPORT.md)
 
-## PL-03
+## PL-03 实际证据查询组合与边界
 
 - [综合报告及复现](pl03/PL03_REPORT.md)
 - [实际证据查询形式化](pl03/REAL_QUERY_FORMULATION.md)

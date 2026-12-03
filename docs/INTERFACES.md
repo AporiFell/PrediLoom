@@ -33,7 +33,7 @@
 
 | 接口 | 定义位置 | 说明与参数 |
 |---|---|---|
-| `Question(terms, yes)` | `prediloom.model`（已导出至 `prediloom`） | 不可变谓词表示：`terms` 为升序去重的基础属性列索引元组（长度 1–3），`yes` 为满足析取 \(\bigvee_{j\in\text{terms}} B_{xj}\) 的候选位掩码。 |
+| `Question(terms, yes)` | `prediloom.model`（已导出至 `prediloom`） | 不可变谓词表示：`terms` 为升序去重的基础属性列索引元组（长度 1–3），`yes` 为满足析取 $\bigvee_{j\in\text{terms}} B_{xj}$ 的候选位掩码。 |
 | `Matrix.question(terms)` | `prediloom.model` | 根据 1 至 3 个列索引构造规范化 `Question`（正向 OR）。 |
 | `Matrix.questions(width, active=None, *, collapse_patterns=True)` | `prediloom.model` | 生成当前候选子集 `active` 上宽度不超过 `width`（`1`、`2` 或 `3`）的候选问题池。跳过恒假/恒真分裂；`collapse_patterns=True` 时按当前真值模式去重并保留最短/字典序优先代表，设为 `False` 时保留不同表达式用于短路或求值成本对照。 |
 
