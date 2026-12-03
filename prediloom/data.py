@@ -24,7 +24,7 @@ def generate(kind, n, m, seed):
     elif kind == "similar":
         prototype = iid(0.5)
         for _ in range(n):
-            changed = set(generator.sample(range(m), generator.choice((0, 1, 1, 2))))
+            changed = set(generator.sample(range(m), min(m, generator.choice((0, 1, 1, 2)))))
             rows.append(tuple(bit ^ (j in changed) for j, bit in enumerate(prototype)))
     elif kind == "correlated":
         for _ in range(n):

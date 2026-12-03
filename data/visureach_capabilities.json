@@ -1,0 +1,38 @@
+{
+  "scope": "Static audit of scoped outputs. 1 direct, 0 outside output scope, C available under documented conditions, null unresolved. Rows can share code and evidence roots.",
+  "predicates": {
+    "local_residual": "Outputs a quantitative local residual or difference footprint using a registered image comparison.",
+    "local_point_pairs": "Outputs direct localized cross-frame descriptor-supported coordinate pairs. This supports image correspondence; it does not certify physical identity.",
+    "relative_motion": "Outputs a localized 2D displacement or projection residual relative to a measured reference, not global view shift alone.",
+    "heldout_geometry": "Outputs a fitted geometric reference whose held points pass a documented validation, within the stated image domain.",
+    "multiple_time_anchors": "One logical output provides at least two directly observed source-time supports, as frame IDs with recoverable PTS or actual PTS.",
+    "projected_relation_change": "Compares discrete measured image-space relation signatures at separate observed endpoints, with explicit gap handling.",
+    "adaptive_time": "Can use a supplied evidence-tree node or retained scope to retrieve finer source-time steps on demand.",
+    "adaptive_space": "Can refine a supplied node to a smaller native-space measurement scope."
+  },
+  "sources": {
+    "nominations": "https://github.com/AporiFell/dsh-visureach/blob/7391c4a888210a067b1d7c31629ce52021090fb4/video_observer_offline060/vendor/P2_24/if16_research/nominate.py#L107-L206",
+    "catalog": "https://github.com/AporiFell/dsh-visureach/blob/7391c4a888210a067b1d7c31629ce52021090fb4/video_observer_offline060/vendor/P2_24/if17_research/catalog.py#L35-L99",
+    "local_observation": "https://github.com/AporiFell/dsh-visureach/blob/7391c4a888210a067b1d7c31629ce52021090fb4/video_observer_offline060/python/local_observation.py#L35-L101",
+    "relative_motion": "https://github.com/AporiFell/dsh-visureach/blob/7391c4a888210a067b1d7c31629ce52021090fb4/video_observer_offline060/vendor/P2_24/if09_research/subjects.py#L95-L168",
+    "wave": "https://github.com/AporiFell/dsh-visureach/blob/7391c4a888210a067b1d7c31629ce52021090fb4/video_observer_offline060/vendor/P2_24/p223_research/timeline.py#L13-L63",
+    "dacf": "https://github.com/AporiFell/EvidenWeft/blob/bd0d87e690c74146d36305685f39e9794d88158e/dacf_round2/regions.py#L96-L186",
+    "archive_source": "https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/research-source-2026-12-01",
+    "archive_reports": "https://github.com/AporiFell/EvidenWeft-Archive/releases/tag/records-2026-11-30"
+  },
+  "capabilities": [
+    {"id":"D1", "attributes":[1,0,0,0,1,0,0,0], "sources":["nominations","catalog"], "basis":"Qualified component against a registered temporal median with source comparison IDs. Region support and registration are not direct point-pair output."},
+    {"id":"D2", "attributes":[1,0,0,0,1,0,0,0], "sources":["nominations","catalog"], "basis":"Registered pairwise local difference footprint; does not identify the physical object."},
+    {"id":"D3", "attributes":[0,0,0,0,1,0,0,0], "sources":["nominations","catalog"], "basis":"Component-to-external-edge distance in one image with comparison frame supports; no relative displacement trajectory."},
+    {"id":"D4", "attributes":[0,0,0,0,1,0,0,0], "sources":["nominations","catalog"], "basis":"Image view translation and comparison frames; world pose absent."},
+    {"id":"D5", "attributes":[0,0,0,0,1,0,0,0], "sources":["nominations","catalog"], "basis":"Gap bracket or unregistered view change. Multiple source frames are scoped support, with competing explanations retained."},
+    {"id":"D6", "attributes":[0,0,0,0,0,0,0,0], "sources":["nominations","catalog"], "basis":"Per nomination, one endpoint or coverage anchor with one source frame. Across a catalog this changes under an aggregate-output definition."},
+    {"id":"R0-like local descriptor pairs", "attributes":[0,"C",0,0,1,0,0,0], "sources":["local_observation"], "basis":"Pair output path of local_observation.pair; descriptor ratio and mutual match require usable points and valid local selection."},
+    {"id":"R3-like relative motion", "attributes":[0,0,"C","C",1,0,0,0], "sources":["relative_motion"], "basis":"IF09 s2 returns image-relative displacement from qualified plateaus and held-point background fit. An exact historical R3 motion-consistent group is not identified by this analogue."},
+    {"id":"R3 identifier unresolved", "attributes":[null,null,null,null,null,null,null,null], "sources":["archive_reports","relative_motion"], "basis":"R3 is reused across reports for different arms. Withheld from numerical sensitivity until exact lineage is established."},
+    {"id":"R4-like excluded-context reference", "attributes":["C","C","C","C",1,0,0,0], "sources":["local_observation"], "basis":"A positive held descriptor fit yields a context transform; residual requires covered ROI and background, target projection additionally needs local matches."},
+    {"id":"E projected relation wave", "attributes":[0,0,0,0,1,1,0,0], "sources":["wave"], "basis":"Timeline exports source candidate pairs and projected-signature deltas with gaps flagged. Physical identity and contact are outside its scope."},
+    {"id":"DACF region discovery", "attributes":[0,0,0,0,1,0,0,0], "sources":["dacf"], "basis":"Discovery produces measured left/right PTS anchors and candidate investigation intervals; downstream acquisition is separate."},
+    {"id":"AMR research host", "attributes":[0,0,0,0,1,0,1,1], "sources":["archive_source","archive_reports"], "basis":"Versioned research host space refinement exercised by research/bwi01/stage10/adaptive_host.mjs; stage12 AMR_DOMAIN_REPORT.md documents original-source root time, spatial and within-ROI time refinement. Marks scale control, not new evidence by itself."}
+  ]
+}

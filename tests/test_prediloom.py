@@ -5,6 +5,7 @@ from itertools import combinations, product
 from pathlib import Path
 
 from prediloom.data import generate, rules_hold
+from prediloom.domain import sensitivity
 from prediloom.model import Matrix, bounds, evaluate_path, indices, measure, partition, remaining
 from prediloom.search import OBJECTIVES, adaptive, design, dominates, exact, partition_scores
 from prediloom.uncertainty import compatible, credible_set, posterior, worlds
@@ -110,6 +111,18 @@ class SearchTests(unittest.TestCase):
                     self.assertLessEqual(rounds, (4 + batch - 1) // batch)
         _, paths, _ = adaptive(Matrix("A", [(0,), (0,)]), 10, 1, 3)
         self.assertEqual(paths, {0: ((), 0), 1: ((), 0)})
+
+
+class DomainTests(unittest.TestCase):
+    def test_sensitivity_keeps_unresolved_rows_out_of_binary_scenarios(self):
+        path = Path(__file__).resolve().parents[1] / "data/visureach_capabilities.json"
+        result = sensitivity(path)
+        self.assertEqual(result["withheld"], ["R3 identifier unresolved"])
+        self.assertEqual(len(result["scenarios"]), 9)
+        for row in result["scenarios"]:
+            classes = row["complete_equivalence_classes"]
+            self.assertEqual(sum(map(len, classes)), 12)
+            self.assertLessEqual(row["signatures"], min(len(classes), 2 ** row["budget"]))
 
 
 class UncertaintyTests(unittest.TestCase):

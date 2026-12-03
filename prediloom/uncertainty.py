@@ -65,7 +65,9 @@ def credible_set(weights, mass=0.95):
 def run_uncertainty():
     results = {}
     rule_matrix = generate("rules", 16, 6, 7673)
-    questions = design(rule_matrix, rule_matrix.questions(3), 4).questions
+    development = generate("rules", 16, 6, 3911)
+    planned = design(development, development.questions(3), 4).questions
+    missing_questions = tuple(rule_matrix.question(q.terms) for q in planned)
     rng = Random(21493)
     missing_sweep = []
     for rate in (0.0, 0.25, 0.5, 0.75):
@@ -77,9 +79,9 @@ def run_uncertainty():
                 for row in rule_matrix.rows
             ]
             for i in range(rule_matrix.n):
-                answers = [(q.yes >> i) & 1 for q in questions]
-                bare = compatible(masked, questions, answers)
-                constrained = compatible(masked, questions, answers, rules_hold)
+                answers = [(q.yes >> i) & 1 for q in missing_questions]
+                bare = compatible(masked, missing_questions, answers)
+                constrained = compatible(masked, missing_questions, answers, rules_hold)
                 totals[0] += len(bare)
                 totals[1] += len(constrained)
                 totals[2] += len(constrained) < len(bare)
@@ -164,9 +166,9 @@ def run_uncertainty():
         })
     results["success_thresholds"] = thresholds
     results["success_model"] = {"support": supported, "context_success": success}
-    results["seeds"] = {"rule_matrix": 7673, "mask": 21493, "prior_matrix": 27181, "answers": 48191}
+    results["seeds"] = {"rule_design": 3911, "rule_matrix": 7673, "mask": 21493, "prior_matrix": 27181, "answers": 48191}
     results["questions"] = {
-        "missing": [q.terms for q in design(rule_matrix, rule_matrix.questions(3), 4).questions],
+        "missing": [q.terms for q in missing_questions],
         "reliability": [q.terms for q in questions],
     }
     return results

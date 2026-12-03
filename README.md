@@ -30,4 +30,4 @@ candidates = [matrix.ids[i] for i in indices(remaining(matrix.all, batch.questio
 - [谓词表达](PREDICATE_DESIGN_REPORT.md) · [联合优化](JOINT_OPTIMIZATION_REPORT.md) · [查询预算](QUERY_BUDGET_REPORT.md)
 - [分批交互](ADAPTIVITY_REPORT.md) · [不确定性](UNCERTAINTY_REPORT.md) · [领域适用性](DOMAIN_APPLICABILITY_REPORT.md)
 
-`results/panels.json` 记录生成配置和全题池上限，`exact.json` 记录穷举证书，`primary.json` 记录各臂、面板、题数和随机重复的原始结果。`equal_cost.json`、`adaptive.json`、`objectives.json`、`uncertainty.json` 保存扩展对照。预算曲线、阈值表和图也在 `results/`。
+`results/panels.json` 记录生成配置和全题池上限，`exact.json` 记录穷举证书，`primary.json` 记录各臂、面板、题数和随机重复的原始结果。`equal_cost.json`、`adaptive.json`、`objectives.json`、`uncertainty.json` 保存扩展对照。预算曲线、阈值表和图也在 `results/`。领域标注位于 `data/visureach_capabilities.json`，敏感性输出为 `results/domain_sensitivity.json`。
