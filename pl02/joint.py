@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def read_lock():
-    lock = json.loads((ROOT / "PL02_EVALUATION_LOCK.json").read_text())
+    lock = json.loads((ROOT / "config/PL02_EVALUATION_LOCK.json").read_text())
     for filename, digest in lock["pl01_sha256"].items():
         if hashlib.sha256((ROOT / filename).read_bytes()).hexdigest() != digest:
             raise ValueError(f"PL-01 frozen artifact differs: {filename}")
@@ -69,7 +69,7 @@ def compare(matrix, width, budget, objective):
 
 def run(lock):
     config = lock["joint"]
-    exact = json.loads((ROOT / "results/exact.json").read_text())
+    exact = json.loads((ROOT / "results/pl01/exact.json").read_text())
     matrices = {f"{kind}-{n}-{seed}": generate(kind, n, m, seed) for kind, n, m, seed in DEVELOPMENT}
     small = []
     for certificate in exact:
@@ -81,7 +81,7 @@ def run(lock):
             row["pareto_point_count"] = len(certificate["pareto"])
             small.append(row)
     panels = []
-    old_seeds = sorted({item["seed"] for item in json.loads((ROOT / "results/panels.json").read_text()).values()})
+    old_seeds = sorted({item["seed"] for item in json.loads((ROOT / "results/pl01/panels.json").read_text()).values()})
     for split, seeds in (("frozen", old_seeds), ("new", config["holdout_seeds"])):
         for kind, n, m in HOLDOUT:
             if split == "new" and n > 64:

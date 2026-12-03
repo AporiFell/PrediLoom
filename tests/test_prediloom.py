@@ -115,7 +115,7 @@ class SearchTests(unittest.TestCase):
 
 class DomainTests(unittest.TestCase):
     def test_sensitivity_keeps_unresolved_rows_out_of_binary_scenarios(self):
-        path = Path(__file__).resolve().parents[1] / "data/visureach_capabilities.json"
+        path = Path(__file__).resolve().parents[1] / "data/pl01/visureach_capabilities.json"
         result = sensitivity(path)
         self.assertEqual(result["withheld"], ["R3 identifier unresolved"])
         self.assertEqual(len(result["scenarios"]), 9)

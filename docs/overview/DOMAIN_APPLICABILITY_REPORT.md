@@ -19,7 +19,7 @@ PL-01 的收益来自闭集内目标身份未知且答案可获得。能力检�
 | 允许条件支持 | 8 | 5 | 6 | 5 | 8.3% |
 | 允许条件支持且聚合 D6 所有覆盖锚 | 7 | 5 | 6 | 7 | 41.7% |
 
-允许更多项时的签名数下降对应候选对目标与签名数目标不同。例如中间一行，最多三项的期望剩余 2.83，低于最多二项的 3.00，却把可唯一定位比例从 25.0% 降到 8.3%。D1/D2 等重复行在这些谓词下无法拆开。小矩阵适合检查证据标签和表达敏感性，尚不能估计真实视频成功率或证明将检索器接入 VisuReach 的收益。[可追溯标注](data/visureach_capabilities.json) · [敏感性结果](results/domain_sensitivity.json)
+允许更多项时的签名数下降对应候选对目标与签名数目标不同。例如中间一行，最多三项的期望剩余 2.83，低于最多二项的 3.00，却把可唯一定位比例从 25.0% 降到 8.3%。D1/D2 等重复行在这些谓词下无法拆开。小矩阵适合检查证据标签和表达敏感性，尚不能估计真实视频成功率或证明将检索器接入 VisuReach 的收益。[可追溯标注](../../data/pl01/visureach_capabilities.json) · [敏感性结果](../../results/pl01/domain_sensitivity.json)
 
 ## PL-02 按查询问题选择接口
 
@@ -30,7 +30,7 @@ PL-01 的收益来自闭集内目标身份未知且答案可获得。能力检�
 | C 已知任务，查全部能力 | 逐行直接能力过滤 | 连贯点组关系返回 R3、R4。加参考补偿条件只剩 R4。若同一行须交付原图且产生演化路线，结果为空。 |
 | D 属性需要测量 | 以有效证据和采集成本为主 | 测量原图、配准或点组能否重用。新视频、ROI、PTS 或拟合须计成本。 |
 
-过滤函数返回全部确定匹配和可能匹配。条件支持在合理条件下计 1，条件单列。成功率未标定，值为空。属性未知与 0 的匹配由接口区分。[PL-02 能力矩阵](data/visureach_stage18_pl02.json) · [过滤结果](results/pl02/filtering.json)
+过滤函数返回全部确定匹配和可能匹配。条件支持在合理条件下计 1，条件单列。成功率未标定，值为空。属性未知与 0 的匹配由接口区分。[PL-02 能力矩阵](../../data/pl02/visureach_stage18_pl02.json) · [过滤结果](../../results/pl02/filtering.json)
 
 ## 阶段十八名称与调用职责
 
@@ -44,4 +44,4 @@ PL-01 的收益来自闭集内目标身份未知且答案可获得。能力检�
 | E | CR-03 在共享准确 PTS 上接续 R3/R4 关系，用中间原始栅格作往返见证 | D 的 `evidence_routes/relation_evolution`，返回有序 PTS、状态、共同点数及根 |
 | 原图与 AMR | 原图按合法 PTS 独立解码；AMR 在授权节点上细化时间/空间并产生测量引用 | `delivery_request` 各模式可用。额外启用 A2 后注册 `amr_query`、`amr_refine`；细化零自动附图 |
 
-实际调用冻结 JS 的 `apply`，在无 DSH 的本地注册收集器中核对工具 schema。A/B/C/D 分别注册 22/28/32/34 个工具，D 同时启用 AMR。C 登记局部关系通道，D 另有演化通道。目录的静态/动态初始配置分别登记 32/8 个工具。注册核验覆盖入口，实际运用仍需合格源、证据绑定及条件内的测量。离线像素实跑范围见共享报告。[阶段十八算法](https://github.com/AporiFell/EvidenWeft/blob/6966b1980f04a566a1e9aa407c7de8a61a8b273a/research/stage18/candidate.py) · [阶段十八查询入口](https://github.com/AporiFell/dsh-visureach/blob/b049a43312c9ee799ba8263cfb1cd8ba1767e9db/video_observer_offline060/navigation_links.js) · [注册结果](results/pl02/registration.json) · [实测](SHARED_COMPUTATION_REPORT.md)
+实际调用冻结 JS 的 `apply`，在无 DSH 的本地注册收集器中核对工具 schema。A/B/C/D 分别注册 22/28/32/34 个工具，D 同时启用 AMR。C 登记局部关系通道，D 另有演化通道。目录的静态/动态初始配置分别登记 32/8 个工具。注册核验覆盖入口，实际运用仍需合格源、证据绑定及条件内的测量。离线像素实跑范围见共享报告。[阶段十八算法](https://github.com/AporiFell/EvidenWeft/blob/6966b1980f04a566a1e9aa407c7de8a61a8b273a/research/stage18/candidate.py) · [阶段十八查询入口](https://github.com/AporiFell/dsh-visureach/blob/b049a43312c9ee799ba8263cfb1cd8ba1767e9db/video_observer_offline060/navigation_links.js) · [注册结果](../../results/pl02/registration.json) · [实测](../pl02/SHARED_COMPUTATION_REPORT.md)

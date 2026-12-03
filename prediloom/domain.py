@@ -44,8 +44,8 @@ def sensitivity(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=Path("results"))
-    parser.add_argument("--matrix", type=Path, default=Path("data/visureach_capabilities.json"))
+    parser.add_argument("--output", type=Path, default=Path("results/pl01"))
+    parser.add_argument("--matrix", type=Path, default=Path("data/pl01/visureach_capabilities.json"))
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     dump(args.output, "domain_sensitivity.json", sensitivity(args.matrix))
