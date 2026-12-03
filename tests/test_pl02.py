@@ -5,6 +5,7 @@ from prediloom.model import Matrix
 from pl02.budget import execute, forecast
 from pl02.constraints import feasible, plan, posterior_worlds
 from pl02.cost import Meter, evaluate
+from pl02.domain import filter_capabilities
 from pl02.joint import guarded_design, read_lock
 
 
@@ -64,6 +65,19 @@ class ConstraintBudgetTests(unittest.TestCase):
             result = execute(matrix, 3, 6, rounds, goal=2)
             self.assertLessEqual(result["max_questions"], 6)
             self.assertLessEqual(result["max_rounds"], rounds)
+
+
+class CapabilityTests(unittest.TestCase):
+    def test_direct_filter_returns_all_matches_and_keeps_unknown_separate(self):
+        rows = [
+            {"id": "r3", "support": [1, 0]},
+            {"id": "r4", "support": [1, 0]},
+            {"id": "unresolved", "support": [1, None]},
+            {"id": "contradicts", "support": [1, 1]},
+        ]
+        self.assertEqual(filter_capabilities(rows, (0,), (1,)), {
+            "matches": ["r3", "r4"], "possible_with_unknown": ["unresolved"],
+        })
 
 
 if __name__ == "__main__":
