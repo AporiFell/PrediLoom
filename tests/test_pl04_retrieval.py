@@ -132,6 +132,88 @@ class RequirementRetrievalTests(unittest.TestCase):
         self.assertGreaterEqual(len(qs), 1)
         self.assertTrue(all(1 <= len(q.terms) <= 3 for q in qs))
 
+    def test_joint_unsatisfiability_over_unknown_attributes_is_rejected(self):
+        catalog = CapabilityCatalog.from_profiles(
+            ("A", "B", "C"),
+            (
+                CapabilityProfile("only_a_unk", frozenset(), unknown_attributes=frozenset({"A"})),
+                CapabilityProfile("ab_unk", frozenset(), unknown_attributes=frozenset({"A", "B"})),
+                CapabilityProfile("b_true_a_unk", frozenset({"B"}), unknown_attributes=frozenset({"A"})),
+                CapabilityProfile("known_sat", frozenset({"B"})),
+            ),
+        )
+        # 1) Same unknown attribute required both yes and no -> no valid completion.
+        conflict_form = RequirementForm(
+            questions=(
+                RequirementClause(("A",), answer="yes"),
+                RequirementClause(("A",), answer="no"),
+            )
+        )
+        res = retrieve_candidates(catalog, conflict_form)
+        direct = direct_filter_requirements(catalog, conflict_form)
+        self.assertEqual(res.matches, ())
+        self.assertEqual(res.possible_with_unknown, ())
+        self.assertEqual((res.matches, res.possible_with_unknown), (direct.matches, direct.possible_with_unknown))
+
+        # 2) Unknown attribute required yes AND in excluded -> no valid completion.
+        excl_conflict = RequirementForm(
+            questions=(RequirementClause(("A",), answer="yes"),),
+            excluded=("A",),
+        )
+        res_excl = retrieve_candidates(catalog, excl_conflict)
+        direct_excl = direct_filter_requirements(catalog, excl_conflict)
+        self.assertEqual(res_excl.possible_with_unknown, ())
+        self.assertEqual((res_excl.matches, res_excl.possible_with_unknown), (direct_excl.matches, direct_excl.possible_with_unknown))
+
+        # 3) Coupled compound clauses: (A or B)=no forces A=0, B=0; (A or C)=yes with C=0 is UNSAT.
+        coupled_unsat = RequirementForm(
+            questions=(
+                RequirementClause(("A", "B"), operator="any", answer="no"),
+                RequirementClause(("A", "C"), operator="any", answer="yes"),
+            )
+        )
+        res_coupled = retrieve_candidates(catalog, coupled_unsat)
+        direct_coupled = direct_filter_requirements(catalog, coupled_unsat)
+        self.assertEqual(res_coupled.matches, ())
+        self.assertEqual(res_coupled.possible_with_unknown, ())
+        self.assertEqual((res_coupled.matches, res_coupled.possible_with_unknown), (direct_coupled.matches, direct_coupled.possible_with_unknown))
+
+        # 4) Coupled AND=yes with exclusion on A -> UNSAT for b_true_a_unk & known_sat.
+        and_unsat = RequirementForm(
+            questions=(RequirementClause(("A", "B"), operator="all", answer="yes"),),
+            excluded=("A",),
+        )
+        res_and = retrieve_candidates(catalog, and_unsat)
+        direct_and = direct_filter_requirements(catalog, and_unsat)
+        self.assertEqual(res_and.compatible, ())
+        self.assertEqual((res_and.matches, res_and.possible_with_unknown), (direct_and.matches, direct_and.possible_with_unknown))
+
+        # 5) Jointly satisfiable coupled unknowns: (A or B)=yes AND (A and B)=no -> (1,0)/(0,1) valid; known_sat (A=0,B=1) matches definitely.
+        coupled_sat = RequirementForm(
+            questions=(
+                RequirementClause(("A", "B"), operator="any", answer="yes"),
+                RequirementClause(("A", "B"), operator="all", answer="no"),
+            )
+        )
+        res_sat = retrieve_candidates(catalog, coupled_sat)
+        direct_sat = direct_filter_requirements(catalog, coupled_sat)
+        self.assertEqual(res_sat.matches, ("known_sat",))
+        self.assertEqual(res_sat.possible_with_unknown, ("only_a_unk", "ab_unk", "b_true_a_unk"))
+        self.assertEqual((res_sat.matches, res_sat.possible_with_unknown), (direct_sat.matches, direct_sat.possible_with_unknown))
+
+        # 6) Coupled AND=no with B=1 forces A=0, conflicting with A=yes -> b_true_a_unk rejected; only_a_unk & ab_unk remain valid.
+        and_no_conflict = RequirementForm(
+            questions=(
+                RequirementClause(("A", "B"), operator="all", answer="no"),
+                RequirementClause(("A",), answer="yes"),
+            )
+        )
+        res_and_no = retrieve_candidates(catalog, and_no_conflict)
+        direct_and_no = direct_filter_requirements(catalog, and_no_conflict)
+        self.assertEqual(res_and_no.matches, ())
+        self.assertEqual(res_and_no.possible_with_unknown, ("only_a_unk", "ab_unk"))
+        self.assertEqual((res_and_no.matches, res_and_no.possible_with_unknown), (direct_and_no.matches, direct_and_no.possible_with_unknown))
+
 
 class ProgressiveDisclosureTests(unittest.TestCase):
     def test_progressive_vs_full_and_scope_guard(self):

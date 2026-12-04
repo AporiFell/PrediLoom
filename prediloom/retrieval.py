@@ -11,6 +11,7 @@ from typing import Iterable, Mapping
 
 from .model import Matrix, Question, indices, remaining
 from .search import design
+from .uncertainty import matches as _world_matches, worlds as _enumerate_worlds
 from .weights import AttributeWeight, resolve_attribute_weights, score_candidate
 
 ANSWERS = ("yes", "no", "unknown", "not_needed")
@@ -254,11 +255,110 @@ class RetrievalResult:
         return self.matches + self.possible_with_unknown
 
 
+def _has_joint_completion(
+    catalog: CapabilityCatalog,
+    profile: CapabilityProfile,
+    form: RequirementForm,
+) -> bool:
+    """Check joint satisfiability over unknown attributes via constraint propagation and worlds()."""
+    forced: dict[int, int] = {}
+    for idx, name in enumerate(catalog.names):
+        state = profile.state(name)
+        if state is not None:
+            forced[idx] = state
+
+    def force_var(col_idx: int, val: int) -> bool:
+        prev = forced.get(col_idx)
+        if prev is not None:
+            return prev == val
+        forced[col_idx] = val
+        return True
+
+    for attr in form.excluded:
+        if not force_var(catalog.index(attr), 0):
+            return False
+
+    active_clauses: list[tuple[tuple[int, ...], str, int]] = []
+    for clause in form.questions:
+        if clause.answer in ("unknown", "not_needed"):
+            continue
+        term_indices = tuple(catalog.index(name) for name in clause.terms)
+        active_clauses.append((term_indices, clause.operator, int(clause.answer == "yes")))
+
+    changed = True
+    while changed:
+        changed = False
+        next_clauses: list[tuple[tuple[int, ...], str, int]] = []
+        for term_indices, operator, expected in active_clauses:
+            if operator == "any" and expected == 0:
+                for j in term_indices:
+                    if not force_var(j, 0):
+                        return False
+                changed = True
+            elif operator == "all" and expected == 1:
+                for j in term_indices:
+                    if not force_var(j, 1):
+                        return False
+                changed = True
+            elif operator == "any" and expected == 1:
+                if any(forced.get(j) == 1 for j in term_indices):
+                    continue
+                unforced = [j for j in term_indices if j not in forced]
+                if not unforced:
+                    return False
+                if len(unforced) == 1:
+                    if not force_var(unforced[0], 1):
+                        return False
+                    changed = True
+                else:
+                    next_clauses.append((tuple(unforced), "any", 1))
+            else:  # operator == "all" and expected == 0
+                if any(forced.get(j) == 0 for j in term_indices):
+                    continue
+                unforced = [j for j in term_indices if j not in forced]
+                if not unforced:
+                    return False
+                if len(unforced) == 1:
+                    if not force_var(unforced[0], 0):
+                        return False
+                    changed = True
+                else:
+                    next_clauses.append((tuple(unforced), "all", 0))
+        active_clauses = next_clauses
+
+    if not active_clauses:
+        return True
+
+    constrained_unknowns = sorted({j for terms, _, _ in active_clauses for j in terms if j not in forced})
+    col_to_pos = {col: pos for pos, col in enumerate(constrained_unknowns)}
+    partial_row = tuple(None for _ in constrained_unknowns)
+    or_questions = tuple(
+        Question(tuple(col_to_pos[j] for j in terms), 0)
+        for terms, op, _ in active_clauses
+        if op == "any"
+    )
+    or_answers = (1,) * len(or_questions)
+    and_zero_terms = tuple(
+        tuple(col_to_pos[j] for j in terms)
+        for terms, op, _ in active_clauses
+        if op == "all"
+    )
+    return any(
+        _world_matches(world, or_questions, or_answers)
+        and all(not all(world[pos] for pos in terms) for terms in and_zero_terms)
+        for world in _enumerate_worlds(partial_row)
+    )
+
+
 def _evaluate_binary_constraints(catalog: CapabilityCatalog, form: RequirementForm) -> tuple[tuple[str, ...], tuple[str, ...]]:
-    """Evaluate requirement clauses and exclusions using PrediLoom bitmask constraints."""
+    """Evaluate requirement clauses and exclusions using PrediLoom bitmask constraints and joint completions."""
     definite, possible = _evaluate_binary_constraints_mask(catalog, form)
     matches = tuple(catalog.ids[i] for i in indices(definite))
-    uncertain = tuple(catalog.ids[i] for i in indices(possible & ~definite))
+    uncertain = tuple(
+        catalog.ids[i]
+        for i in indices(possible & ~definite)
+        if _has_joint_completion(catalog, catalog.profiles[i], form)
+    )
     return matches, uncertain
 
 
@@ -373,7 +473,8 @@ def direct_filter_requirements(
         if rejected:
             continue
         if indeterminate:
-            uncertain.append(profile.id)
+            if _has_joint_completion(catalog, profile, form):
+                uncertain.append(profile.id)
         else:
             matches.append(profile.id)
     return _attach_weights_and_rank(

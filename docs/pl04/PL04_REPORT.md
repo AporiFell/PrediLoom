@@ -27,7 +27,7 @@ PL-04 将 PrediLoom 明确划分为两条互不混淆的纯标准库能力路径
 2. **[prediloom/retrieval.py](../../prediloom/retrieval.py)**（迁移自 CR-06 `requirement.py` 与 `form_cli.py`）：
    - 支持基础二元属性、最多两个 OR（1–3 项 `"any"`）及 `"all"` 复合条款、`yes` / `no` / `unknown` / `not_needed`、显式能力排除 `excluded` 与可选需求优先级 `priorities`。
    - 明确区分**需求否定**（子句 `answer="no"`）、**能力排除**（全局 `excluded`）、**未知**（`unknown`）与**不需要**（`not_needed`）。
-   - 同时保留基于 `Matrix` / `Question` / `remaining` 的位掩码约束检索（`retrieve_candidates`）、逐行直接过滤（`direct_filter_requirements`）以及交互式候选问题建议（`suggest_requirement_questions`）。
+   - 同时保留基于 `Matrix` / `Question` / `remaining` 的位掩码约束检索（`retrieve_candidates`）、逐行直接过滤（`direct_filter_requirements`）以及交互式候选问题建议（`suggest_requirement_questions`）；含理论未知属性时复用 `prediloom.uncertainty.worlds` 与约束单位传播执行联合可满足性校验，避免保留不存在任何合法二元补全的候选。
 3. **[prediloom/disclosure.py](../../prediloom/disclosure.py)**（迁移自 CR-07 `disclosure.py` `RequirementView`）：
    - 提供 `progressive`（兼容候选摘要 + 简短权重 + 作用域句柄）与 `full`（完整选项）双模式，不强制所有调用走渐进披露。
    - 句柄格式由 `ScopeBinding`（`scope_id` 与可选 `data_version`）和候选 ID 共同约束；`expand(handle)` 严格拒绝畸形、跨作用域/跨版本及当前被排除的候选句柄。

@@ -1,7 +1,7 @@
 # PrediLoom 研究状态与阶段冻结说明（RESEARCH_STATUS）
 
 - **当前基点**：`09860d6ee29a8f5f6dc4f756525ac0362fdf1829`（`main`），PL-01 至 PL-03 冻结基点 `cade577f58047c4f9cd93b3f98828c6638b46af0`（`v1.1.0`）
-- **PL-04 更新分支**：`feature/requirement-retrieval`（迁移自 EvidenWeft CR-06 `234b4a41b5d0e747ccb75aad2208a19b52e47cc0` 与 CR-07 `c92da96facd76a4f8a5f84da3b3780960e2957f2`），未修改 `results/`、`data/`、`config/` 历史分数与哈希锁
+- **IC-01 候选分支**：`integration/visureach-ic01`（基于 PL-04 `a69d0c2bfbd36f292172577686cfd21017431b7a`，补充未知属性联合可满足性验证并同步文档），未修改 `results/`、`data/`、`config/` 历史分数与哈希锁
 - **定位**：
   1. **有限二元问题组反向定位原型**（PL-01 / PL-02）：在闭集已知属性矩阵上定位未知单目标；
   2. **多解结构化需求检索、动态权重与渐进披露核心**（PL-04）：在候选能力较多时帮助 Agent 表达需求、保留全部兼容候选、附带外部实测权重并支持作用域句柄按需展开，不替 Agent 作最终决策，不引入视觉运行时依赖。
@@ -56,7 +56,7 @@
 
 ### 4. 不适用领域（明确排除）
 
-- **已知任务条件下的多解能力检索**：应使用 `pl02.domain.filter_capabilities` 直接按行筛选并返回全部兼容能力（含 `possible_with_unknown`），**不要**用二元定位强行压缩成单解。
+- **已知任务条件下的多解能力检索**：应使用 `prediloom.retrieval.retrieve_candidates` / `direct_filter_requirements`（或单属性旧接口 `pl02.domain.filter_capabilities`）直接按行筛选并返回全部兼容能力（含 `possible_with_unknown`），**不要**用单目标二元定位强行压缩成单解。
 - **已有同作用域测量结果的检索**：应直接回读已缓存的 `evidence_routes`（零视觉计算），无需重新规划问题组。
 - **物理对象身份认证与未采样时段推断**：图像域局部点对/连贯组关系及像素相等（如端点相同而中间帧不同）均不能替代跨时空身份证明或物理排除。
 - **开放集目标、密集饱和属性与不可分辨重复行**：目标不在闭集内、属性过密导致 OR 立即饱和，或候选具有完全相同基础属性行时，二元查询无法打破等价类。

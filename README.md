@@ -103,7 +103,7 @@ python -m unittest discover -s tests -v
 ## 适用边界摘要
 
 - **适用**：闭集有限候选、属性与谓词定义明确、需要控制题数或交互轮次的二元定位；或属性部分未知但存在严格成立领域规则的场景。
-- **不适用**：任务条件已知的多解能力检索（应直接调用 `pl02.domain.filter_capabilities`）、已缓存同作用域结果查询（直接回读 `evidence_routes`）、开放集或物理对象身份认证、高密度饱和矩阵与不可区分重复行。详情见 [RESEARCH_STATUS.md](RESEARCH_STATUS.md) 与 [适用边界报告](docs/pl03/APPLICABILITY_BOUNDARY_REPORT.md)。
+- **不适用**：任务条件已知的多解能力检索（应直接调用 `prediloom.retrieval.retrieve_candidates` / `direct_filter_requirements` 或单属性旧接口 `pl02.domain.filter_capabilities`）、已缓存同作用域结果查询（直接回读 `evidence_routes`）、开放集或物理对象身份认证、高密度饱和矩阵与不可区分重复行。详情见 [RESEARCH_STATUS.md](RESEARCH_STATUS.md) 与 [适用边界报告](docs/pl03/APPLICABILITY_BOUNDARY_REPORT.md)。
 
 ## 文档与历史结果
 

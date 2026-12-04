@@ -71,7 +71,7 @@ direct = direct_filter_requirements(catalog, form, sort_by_priority=True)
 assert res.matches == direct.matches
 ```
 
-返回值 `RetrievalResult` 将确定兼容的 `matches` 与含理论未知属性的 `possible_with_unknown` 分开返回，并附带 `condition_summary`。
+返回值 `RetrievalResult` 将确定兼容的 `matches` 与含理论未知属性的 `possible_with_unknown` 分开返回，并附带 `condition_summary`。对于含未知属性的候选，系统通过约束传播与 `prediloom.uncertainty.worlds` 联合核验可满足性（例如同一未知属性同时被要求 `yes` 与 `no`/`excluded` 时不会保留空解候选）。
 
 ## 4. 渐进披露与完整输出切换
 
