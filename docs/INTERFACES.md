@@ -1,6 +1,6 @@
 # PrediLoom 接口清单与模块分层
 
-本清单按“**核心算法 / 实验脚本 / 领域适配器与离线测量 / 历史冻结产物**”四层整理 PrediLoom 的全部可调用接口，基点为提交 `cade577f58047c4f9cd93b3f98828c6638b46af0`。
+本清单按“**核心算法 / 实验脚本 / 领域适配器与离线测量 / 历史冻结产物**”四层整理 PrediLoom 的全部可调用接口。基点为 `09860d6ee29a8f5f6dc4f756525ac0362fdf1829`（PL-01–PL-03 冻结于 `cade577f58047c4f9cd93b3f98828c6638b46af0`；PL-04 新增 `retrieval`、`weights`、`disclosure`）。
 
 ---
 
@@ -8,7 +8,7 @@
 
 | 层级 | 模块与路径 | 职责与依赖 |
 |---|---|---|
-| **1. 核心算法层（独立可复用）** | `prediloom/`（`__init__.py`, `model.py`, `search.py`, `uncertainty.py`）<br>`pl02/` 算法原语（`__init__.py` 导出的 `guarded_design`, `Meter`, `compatible_mask`, `feasible`, `posterior_worlds`, `plan`, `signature`, `forecast`, `execute`） | 有限二元矩阵建模、单/复合谓词生成、贪心/联合/穷举优化、多轮决策、未知属性与规则传播、查询成本评价。<br>**仅依赖 Python 3.12+ 标准库**。 |
+| **1. 核心算法层（独立可复用）** | `prediloom/`：<br>• 单目标二元定位：`model.py`, `search.py`, `uncertainty.py`<br>• 多解需求检索与渐进披露：`retrieval.py`, `weights.py`, `disclosure.py`（均由 `prediloom/__init__.py` 导出）<br>`pl02/` 算法原语（`__init__.py` 导出的 `guarded_design`, `Meter`, `compatible_mask`, `feasible`, `posterior_worlds`, `plan`, `signature`, `forecast`, `execute`） | 有限二元矩阵建模、单/复合谓词生成、贪心/联合/穷举优化、多轮决策、未知属性与规则传播、查询成本评价；以及多解结构化需求检索、外部动态权重接入与渐进披露。<br>**仅依赖 Python 3.12+ 标准库**，不依赖视觉运行时。 |
 | **2. 实验脚本与合成数据** | `prediloom/data.py`, `prediloom/experiment.py`, `prediloom/summarize.py`<br>`pl02/reproduce.py`, `pl02/{joint,cost,constraints,budget}.py` 的 `run()` / CLI<br>`scripts/reproduce_pl01.sh`, `scripts/reproduce_pl02.sh` | 合成面板生成、批量实验运行、指标汇总与预算曲线绘图。<br>`prediloom.summarize` 绘图依赖 `requirements/plot.txt`（Matplotlib）。 |
 | **3. 领域适配器与离线视觉测量** | `prediloom/domain.py`（PL-01 VisuReach 能力表敏感性）<br>`pl02/domain.py`（直接能力过滤 `filter_capabilities`）<br>`pl02/vision.py`, `pl02/register.mjs`<br>`pl03/{protocol,planning,measurement,run}.py`, `pl03/routes.mjs`, `scripts/reproduce_pl03.sh` | 能力矩阵直接检索、VisuReach / EvidenWeft Stage 18 冻结代码适配、覆盖规划与受控视频离线测量。<br>离线视觉部分额外依赖 `requirements/pl02-vision.txt`、Node.js、FFmpeg/FFprobe 与 Git。 |
 | **4. 历史研究结果与评价锁** | `config/PL02_EVALUATION_LOCK.json`, `config/PL03_EVALUATION_LOCK.json`<br>`data/pl01/`, `data/pl02/`, `results/pl01/`, `results/pl02/`, `results/pl03/`<br>`docs/pl01/`, `docs/pl02/`, `docs/pl03/` | 冻结基线配置、SHA-256 校验锁、历史 JSON/CSV/PNG 实验产物与专题报告（只读存档，不可改写）。 |
@@ -93,7 +93,39 @@
 | `evaluate_path(matrix, target, questions, batches)` | `prediloom.model`（已导出至 `prediloom`） | 统计单目标沿给定问题组与轮数的逻辑题数、项出现次数、不同项数、跨题缓存且列序短路的 `base_evals`、无缓存短路 `uncached_evals`、轮数与肯定答次数。 |
 | `path_costs(matrix, paths)` | `prediloom.model`（已导出至 `prediloom`） | 对所有目标路径聚合均值、`max_base_evals`、`max_questions`、`max_rounds` 与 `yes_rate`。 |
 | `Meter(row, roots, failed, model, prices, *, cache="session", short=True)` | `pl02.cost`（已导出至 `pl02`） | 细粒度成本计价器：区分 `"external"`（外部二元接口）、`"independent"`（独立基础求值）、`"shared"`（共享根 + 派生）；支持 `"session"` / `"batch"` / `"none"` 三种缓存作用域、OR 短路开关与失败尝试计费（`None` 既不免费也不当作否）。 |
-| `evaluate(matrix, batches, roots, failed, model, prices, *, cache="session", short=True)` | `pl02.cost`（已导出至 `pl02`） | 使用 `Meter` 跨全候选行评估多轮批次组 `batches` 的期望/最坏剩余、唯一率、总成本与计算成本均值/最大值。 |
+| `evaluate(matrix, batches, roots, failed, model, prices, *, cache="session", short=True)` | `pl02.cost` | 使用 `Meter` 跨全候选行评估多轮批次组 `batches` 的期望/最坏剩余、唯一率、总成本与计算成本均值/最大值。 |
+
+### 9. 结构化需求检索（PL-04 多解模式，独立于单目标定位）
+
+适用于“候选能力较多，需帮助 Agent 用基础或复合谓词表达需求并返回全部兼容候选”的场景，详细指南见 [结构化需求表使用说明](pl04/REQUIREMENT_FORM_GUIDE.md) 与 [requirement_retrieval.py](../examples/requirement_retrieval.py)：
+
+| 接口 | 定义位置 | 说明与参数 |
+|---|---|---|
+| `CapabilityProfile` / `CapabilityCatalog` | `prediloom.retrieval`（已导出至 `prediloom`） | 声明能力目录及每个候选的二元属性支持、可选理论未知属性 `unknown_attributes`、可用方法 `methods` 与外部引用标识 `weight_ref`/`reference_id`；支持 `from_profiles` 与 `from_matrix`。 |
+| `RequirementClause(terms, operator="any", answer="yes")` | `prediloom.retrieval`（已导出至 `prediloom`） | 单条需求子句：1–3 个去重基础属性、`operator`（`"any"` 最多 2 个 OR 或 `"all"` AND）、`answer`（`"yes"` / `"no"` 需求否定 / `"unknown"` 未知 / `"not_needed"` 不需要）。 |
+| `RequirementForm(questions, excluded, weights_for, priorities)` | `prediloom.retrieval`（已导出至 `prediloom`） | 完整需求表，严格校验显式能力排除 `excluded` 与需求效用优先级 `priorities`（须出现在 `weights_for` 中）；支持 `from_dict`。 |
+| `retrieve_candidates(catalog, form, *, external_weights=None, valid_weight_keys=None, sort_by_priority=False)` | `prediloom.retrieval`（已导出至 `prediloom`） | 基于 `Matrix`、`Question`、`remaining` 执行位掩码约束检索，分离返回 `matches` 与 `possible_with_unknown`，附带外部权重与 `condition_summary`。 |
+| `direct_filter_requirements(catalog, form, ...)` | `prediloom.retrieval`（已导出至 `prediloom`） | 逐行直接条件过滤模式（与 `retrieve_candidates` 严格等价，适合无需位掩码检索的直接校验）。 |
+| `suggest_requirement_questions(catalog, form=None, *, width=3, budget=1, method="beam", objective="pairs")` | `prediloom.retrieval`（已导出至 `prediloom`） | 在当前兼容子集上推荐最多 `budget` 道区分性基础或复合 OR 问句，辅助 Agent 表达需求，不强制唯一定位。 |
+
+### 10. 外部动态属性权重（PL-04）
+
+详细数据协议见 [动态属性权重数据协议](pl04/WEIGHT_PROTOCOL.md)：
+
+| 接口 | 定义位置 | 说明与参数 |
+|---|---|---|
+| `AttributeWeight` / `make_weight(passed, failed, unknown=0, *, theory=None, scope=None, source=None, refs=())` | `prediloom.weights`（已导出至 `prediloom`） | 记录实际分母 `n`、已确认通过 `passed`、明确未通过 `failed`、`unknown`、权重 `weight` 与可行区间 `interval`；`n == 0` 时严格保持 `weight=None` 与 `interval=None`。 |
+| `weight_from_observations(item_ids, values, ...)` | `prediloom.weights`（已导出至 `prediloom`） | 对外部逐样本观测（`True`/`False`/`None`）按 `item_ids` 去重后构造 `AttributeWeight`。 |
+| `compose_three_valued(left, right, operator="and")` | `prediloom.weights`（已导出至 `prediloom`） | 强 Kleene 三值逻辑合并（`"and"` / `"or"`），用于在外部统计联合三值结果。 |
+| `resolve_attribute_weights(external_weights, targets, ...)` | `prediloom.weights`（已导出至 `prediloom`） | 解析外部单属性与联合复合属性权重；复合属性仅读取外部真实联合记录，不假设独立性。 |
+| `score_candidate(weights, targets, *, priorities=None)` | `prediloom.weights`（已导出至 `prediloom`） | 基于已知权重与人工需求优先级计算排序键，不将 `weight=None` 混同为 `0.0`，不改写理论二元真值。 |
+
+### 11. 渐进披露与作用域句柄（PL-04）
+
+| 接口 | 定义位置 | 说明与参数 |
+|---|---|---|
+| `ScopeBinding(scope_id, data_version="", metadata=...)` | `prediloom.disclosure`（已导出至 `prediloom`） | 绑定外部会话、来源或数据版本作用域，生成并校验句柄前缀。 |
+| `ProgressiveRequirementView` / `DisclosureSession` | `prediloom.disclosure`（已导出至 `prediloom`） | 提供 `query(form, mode="progressive" \| "full")`、`open_session(form)` 与 `expand(handle, ..., include_evidence=False)`；确保渐进展开选项与完整输出逐字段一致，按需查询外部依据与目录说明，拒绝跨作用域/跨版本及被排除候选的句柄。 |
 
 ---
 

@@ -33,3 +33,9 @@
 - [能力与成本](pl03/CAPABILITY_AND_COST_REPORT.md)
 - [查询组合对照](pl03/QUERY_COMBINATION_REPORT.md)
 - [适用边界](pl03/APPLICABILITY_BOUNDARY_REPORT.md)
+
+## PL-04 结构化需求检索、动态权重与渐进披露
+
+- [PL-04 综合报告](pl04/PL04_REPORT.md)
+- [结构化需求表使用说明](pl04/REQUIREMENT_FORM_GUIDE.md)
+- [动态属性权重数据协议](pl04/WEIGHT_PROTOCOL.md)
