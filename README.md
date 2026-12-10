@@ -1,5 +1,7 @@
 # PrediLoom
 
+<img align="right" src="assets/brand/logo.svg" width="104" alt="PrediLoom logo" />
+
 **Identify a target under a limited query budget.**
 
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -76,3 +78,5 @@ PrediLoom is independently reusable. The integrated CP04 research system combine
 ## License
 
 [MIT](LICENSE).
+
+[Research branch registry](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/BRANCH_REGISTRY.md) · [Brand assets](assets/brand/)
