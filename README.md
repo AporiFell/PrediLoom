@@ -1,88 +1,78 @@
 # PrediLoom
 
-在有限题数和交互轮次内，使用真假回答定位有限闭集候选中的未知目标。给定候选属性矩阵，每题可问一个基础谓词或至多三个谓词的正向 OR；同时独立提供未知属性补全与规则传播、回答噪声后验推断、查询成本评价，以及面向能力筛选与实测覆盖的领域适配器。
+**Identify a target under a limited query budget.**
 
-阶段研究汇总、适用边界与冻结状态见 [RESEARCH_STATUS.md](RESEARCH_STATUS.md)，完整分层接口清单见 [接口清单](docs/INTERFACES.md)。
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.12%2B-3776AB)](#quick-start)
 
-## 仓库分层与目录结构
+[中文](README_zh.md) · [Quick start](#quick-start) · [Research status](RESEARCH_STATUS.md) · [Interfaces](docs/INTERFACES.md)
 
-- **核心算法（纯标准库，可独立复用）**：`prediloom/`（矩阵建模、单/复合谓词生成、贪心/联合/穷举搜索、多轮查询、不确定性与后验更新、路径成本）及 `pl02/` 导出的算法原语（保底联合搜索、成本计价器、规则传播规划、自适应预算执行）。
-- **实验脚本与合成数据**：`prediloom/{data,experiment,summarize}.py`、`pl02/reproduce.py`、`scripts/reproduce_pl01.sh`、`scripts/reproduce_pl02.sh`。
-- **领域适配器与离线视觉测量**：`prediloom/domain.py`、`pl02/{domain,vision}.py`、`pl02/register.mjs`、`pl03/{protocol,planning,measurement,run}.py`、`pl03/routes.mjs`、`scripts/reproduce_pl03.sh`。
-- **历史冻结产物与评价锁**：`config/`、`data/`、`results/`、`docs/pl01..03/`（含 SHA-256 校验，禁止修改历史分数）。
+PrediLoom is a finite-domain identification algorithm for situations where the number of yes/no questions and interaction rounds is limited. Given a known candidate-attribute matrix, it searches for complementary predicate queries that narrow the candidate set, rather than optimizing each question in isolation. Questions may use a basic predicate or a positive OR of up to three predicates.
 
-```text
-PrediLoom/
-├── prediloom/                  # 核心二元定位实现（model、search、uncertainty）与 PL-01 实验脚本
-├── pl02/                       # PL-02 扩展算法原语（joint、cost、constraints、budget、domain）与离线视觉测量
-├── pl03/                       # PL-03 Stage 18 领域适配器、覆盖规划（planning、protocol）与实测脚本
-├── examples/                   # 最小可运行反向定位示例（minimal_identification.py）
-├── tests/                      # 单元测试（test_prediloom.py、test_pl02.py、test_pl03.py、test_api_and_example.py）
-├── scripts/                    # 复现脚本（reproduce_pl01.sh、reproduce_pl02.sh、reproduce_pl03.sh）
-├── requirements/               # 可选绘图（plot.txt）与离线视觉测量依赖（pl02-vision.txt）
-├── config/                     # 评价锁与冻结基线校验（PL02_EVALUATION_LOCK.json、PL03_EVALUATION_LOCK.json）
-├── data/                       # 冻结领域能力标注（pl01/visureach_capabilities.json、pl02/visureach_stage18_pl02.json）
-├── results/                    # 历史冻结实验产物与台账（pl01/、pl02/、pl03/）
-├── docs/                       # 数学模型、接口清单、领域适用性与 PL-01/02/03 专题报告
-└── RESEARCH_STATUS.md          # PL-01–PL-03 阶段冻结结论、适用边界与一致性核对
+## How it works
+
+```mermaid
+flowchart LR
+    M[Candidate attribute matrix] --> D[Design predicate batch]
+    D --> A[Collect binary answers]
+    A --> U[Update candidates or posterior]
+    U --> Q{Budget remains?}
+    Q -->|Yes| D
+    Q -->|No| R[Return remaining candidates]
 ```
 
-## 快速开始与最小可运行示例
+- **Query design:** single and compound predicates, greedy, joint and exhaustive search.
+- **Budget-aware identification:** interaction rounds, adaptive planning and path costs.
+- **Uncertainty:** unknown attributes, strict rule propagation and noisy-answer posterior updates.
+- **Domain adapters:** capability filtering and offline visual evidence measurement, where their applicability conditions hold.
 
-使用 Python 3.12+（已在 Python 3.14.5 验证）。核心算法、合成实验、最小示例与单元测试**仅使用 Python 标准库**。
+## Quick start
 
-运行最小有限对象反向定位示例（涵盖矩阵构建、单谓词 vs 复合 OR、贪心 vs 联合/保底优化、区分度分析、回答更新、成本评价、多轮定位及未知属性规则传播）：
+Python 3.12 or newer. The core, synthetic experiments, minimal example and core unit tests require only the Python standard library.
 
 ```sh
+git clone https://github.com/AporiFell/PrediLoom.git
+cd PrediLoom
 python examples/minimal_identification.py
+python -m unittest discover -s tests -v
 ```
 
-在已知矩阵上直接调用核心接口的最简代码片段：
+Minimal identification example:
 
 ```python
 from prediloom import Matrix, design, indices, remaining
 
-matrix = Matrix(["A", "B"], [[0, 0], [1, 0], [0, 1]], ids=["obj0", "obj1", "obj2"])
+matrix = Matrix(["A", "B"], [[0, 0], [1, 0], [0, 1]],
+                ids=["obj0", "obj1", "obj2"])
 batch = design(matrix, matrix.questions(3), 1, method="beam")
-answer = 1  # 来自外部真假问答。
-candidates = [matrix.ids[i] for i in indices(remaining(matrix.all, batch.questions, [answer]))]
+answer = 1  # Provided by an external binary-answer oracle.
+candidates = [matrix.ids[i] for i in
+              indices(remaining(matrix.all, batch.questions, [answer]))]
 ```
 
-运行全部单元测试（25 项）：
+## Use cases and boundaries
 
-```sh
-python -m unittest discover -s tests -v
-```
+PrediLoom is intended for finite closed candidate sets with meaningful, defined attributes and predicates. It is not an open-world object recognition system or physical identity proof. Known multi-result capability conditions should use direct filtering rather than an identification search. Cached evidence can be read directly; indistinguishable rows cannot be separated by the available predicates.
 
-## 依赖与复现入口
+See [applicability analysis](docs/pl03/APPLICABILITY_BOUNDARY_REPORT.md) and [research status](RESEARCH_STATUS.md) for measured limitations.
 
-- **仅核心算法与标准库实验 / 测试**：Python 3.12+ 标准库即可。
-- **PL-01 预算曲线绘图（`prediloom.summarize`）**：需安装 `requirements/plot.txt`（`matplotlib==3.10.8`），例如 `python -m pip install -r requirements/plot.txt`。
-- **PL-02 `--vision` 与 PL-03 离线视觉测量**：需 `requirements/pl02-vision.txt`（`numpy`、`opencv-python-headless`、`pillow`）、Node.js、FFmpeg/FFprobe 与 Git（脚本通过 `PL02_PYTHON` / `PL03_PYTHON` 指定解释器）。
+## Research and source layout
 
-| 阶段 | 复现命令（写入临时目录以免污染仓库） | 说明 |
-|---|---|---|
-| **PL-01** | `./scripts/reproduce_pl01.sh /tmp/pl01-reproduction` | 不传目录时写入 `results/pl01/`；完整运行含绘图需 Matplotlib。若仅核对敏感性/精确/不确定性，可直接调用 `python -m prediloom.domain --output ...` 等模块。 |
-| **PL-02（标准库）** | `./scripts/reproduce_pl02.sh /tmp/pl02-check` | 核验 `PL02_EVALUATION_LOCK.json` 并运行 `joint`、`cost`、`constraints`、`budget` 与 `filtering`（也可直接运行 `python -m pl02.reproduce /tmp/pl02-check`）。 |
-| **PL-02（离线视觉）** | `PL02_PYTHON=/path/to/python ./scripts/reproduce_pl02.sh /tmp/pl02-vision --vision` | 按锁导出冻结 Stage 18 仓库快照并执行受控视频测量与工具注册校验。 |
-| **PL-03（离线实测）** | `PL03_PYTHON=/path/to/python ./scripts/reproduce_pl03.sh /tmp/pl03-check` | 核验 `PL03_EVALUATION_LOCK.json` 并运行 CR-01 受控视频证据覆盖与保存路由回读基准。 |
+| Entry | Purpose |
+| --- | --- |
+| [prediloom/](prediloom/) | Independent standard-library core |
+| [pl02/](pl02/) | Joint queries, costs, constraints, budget and domain adapters |
+| [pl03/](pl03/) | Offline evidence coverage and query-combination research |
+| [examples/](examples/) · [tests/](tests/) | Minimal usage and regression tests |
+| [docs/](docs/) · [RESEARCH_STATUS.md](RESEARCH_STATUS.md) | Mathematical model, interfaces, frozen conclusions |
+| [scripts/](scripts/) · [config/](config/) · [results/](results/) | Reproduction tools, evaluation locks and historical outputs |
 
-> 说明：Windows 环境下，若 `git fetch` 遇到 `schannel: SEC_E_UNTRUSTED_ROOT`，可使用 `git -c http.sslBackend=openssl`；输入 JSON 格式支持 `names`、`rows` 及可选 `ids`、`prior`（见 `Matrix.read`），列号从 0 开始。
+Optional plotting and offline vision experiments have separate dependencies; see the [detailed Chinese reproduction guide](README_zh.md) and [documentation index](docs/README.md). Keep historical evaluation locks and scores unchanged.
 
-## 适用边界摘要
+## Relationship to VisuReach
 
-- **适用**：闭集有限候选、属性与谓词定义明确、需要控制题数或交互轮次的二元定位；或属性部分未知但存在严格成立领域规则的场景。
-- **不适用**：任务条件已知的多解能力检索（应直接调用 `pl02.domain.filter_capabilities`）、已缓存同作用域结果查询（直接回读 `evidence_routes`）、开放集或物理对象身份认证、高密度饱和矩阵与不可区分重复行。详情见 [RESEARCH_STATUS.md](RESEARCH_STATUS.md) 与 [适用边界报告](docs/pl03/APPLICABILITY_BOUNDARY_REPORT.md)。
+PrediLoom is independently reusable. The integrated CP04 research system combines [VisuReach](https://github.com/AporiFell/dsh-visureach), [EvidenWeft](https://github.com/AporiFell/EvidenWeft) and PrediLoom at pinned versions. [BM02 Preview 02](https://github.com/AporiFell/EvidenWeft-Archive/blob/e78cdabf09af45101ff4cc1f4b5b4337db8edf12/bm02/benchmark/BENCHMARK.md) evaluates that complete system; its results do not isolate PrediLoom's causal contribution or establish universal superiority.
 
-## 文档与历史结果
+## License
 
-完整文档索引见 [文档目录](docs/README.md) 与 [接口清单](docs/INTERFACES.md)。
-
-- **总览与基础**：[研究冻结状态](RESEARCH_STATUS.md) · [接口清单](docs/INTERFACES.md) · [数学模型](docs/overview/FORMULATION.md) · [相关研究](docs/overview/RELATED_WORK.md) · [领域适用性](docs/overview/DOMAIN_APPLICABILITY_REPORT.md)
-- **PL-01 有限二元识别**：[综合结论](docs/pl01/PL01_REPORT.md) · [谓词表达](docs/pl01/PREDICATE_DESIGN_REPORT.md) · [联合优化](docs/pl01/JOINT_OPTIMIZATION_REPORT.md) · [查询预算](docs/pl01/QUERY_BUDGET_REPORT.md) · [分批交互](docs/pl01/ADAPTIVITY_REPORT.md) · [不确定性](docs/pl01/UNCERTAINTY_REPORT.md)（产物：`results/pl01/`）
-- **PL-02 查询成本与约束消歧**：[PL-02 综合报告](docs/pl02/PL02_REPORT.md) · [联合优化复核](docs/pl02/JOINT_OPTIMIZATION_REVIEW.md) · [查询成本](docs/pl02/QUERY_COST_REPORT.md) · [共享计算](docs/pl02/SHARED_COMPUTATION_REPORT.md) · [约束传播](docs/pl02/CONSTRAINT_PROPAGATION_REPORT.md) · [自适应预算](docs/pl02/ADAPTIVE_BUDGET_REPORT.md)（评价锁：[PL02_EVALUATION_LOCK.json](config/PL02_EVALUATION_LOCK.json)，产物：`results/pl02/`）
-- **PL-03 实际证据查询组合**：[PL-03 综合报告](docs/pl03/PL03_REPORT.md) · [实际证据查询形式化](docs/pl03/REAL_QUERY_FORMULATION.md) · [能力与成本](docs/pl03/CAPABILITY_AND_COST_REPORT.md) · [查询组合对照](docs/pl03/QUERY_COMBINATION_REPORT.md) · [适用边界](docs/pl03/APPLICABILITY_BOUNDARY_REPORT.md)（评价锁：[PL03_EVALUATION_LOCK.json](config/PL03_EVALUATION_LOCK.json)，产物：`results/pl03/`）
-
-## 许可协议
-
-本项目采用 [MIT License](LICENSE)。
+[MIT](LICENSE).
