@@ -115,6 +115,8 @@ PrediLoom/
 
 PrediLoom 可独立复用。CP04 集成研究系统组合了固定版本的 [VisuReach](https://github.com/AporiFell/dsh-visureach)、[EvidenWeft](https://github.com/AporiFell/EvidenWeft) 与 PrediLoom。[BM02 Preview 02](https://github.com/AporiFell/EvidenWeft-Archive/blob/e78cdabf09af45101ff4cc1f4b5b4337db8edf12/bm02/benchmark/BENCHMARK.md) 评测该完整系统，不能据此单独归因 PrediLoom 的贡献或宣称通用优势。
 
+**复现边界：** BM02 除工具耗时外的耗时受网络波动及服务端、宿主等因素影响，仅供参考；工具耗时单独计量，但仍受负载与硬件影响。性能数据仅代表记录条件下的相对表现，不保证模型侧与硬件侧复现或跨环境排序一致。算法侧在输入、版本、依赖、配置及状态匹配的已记录确定性回归与固定请求重放范围内支持复跑验证，不保证跨环境逐位一致。[完整复现与解读说明](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/REPRODUCIBILITY.md#中文)。
+
 ## 许可协议
 
 本项目采用 [MIT License](LICENSE)。
