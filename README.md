@@ -75,6 +75,8 @@ Optional plotting and offline vision experiments have separate dependencies; see
 
 PrediLoom is independently reusable. The integrated CP04 research system combines [VisuReach](https://github.com/AporiFell/dsh-visureach), [EvidenWeft](https://github.com/AporiFell/EvidenWeft) and PrediLoom at pinned versions. [BM02 Preview 02](https://github.com/AporiFell/EvidenWeft-Archive/blob/e78cdabf09af45101ff4cc1f4b5b4337db8edf12/bm02/benchmark/BENCHMARK.md) evaluates that complete system; its results do not isolate PrediLoom's causal contribution or establish universal superiority.
 
+**Reproducibility boundary:** BM02 non-tool elapsed times are reference-only because of network fluctuations and provider/host effects; tool wall time is separately measured but workload- and hardware-dependent. Performance metrics describe relative results under recorded conditions only. Model-side and hardware-side reproducibility, including cross-environment rankings, are not guaranteed. Algorithm-side reproducibility is supported for documented deterministic regression and fixed-request replay with matched inputs, versions, dependencies, configuration and state; this does not guarantee bitwise equivalence across environments. [Full reproducibility policy](https://github.com/AporiFell/EvidenWeft-Archive/blob/main/REPRODUCIBILITY.md).
+
 ## License
 
 [MIT](LICENSE).
