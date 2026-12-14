@@ -9,6 +9,8 @@
 
 [中文](README_zh.md) · [Quick start](#quick-start) · [Research status](RESEARCH_STATUS.md) · [Interfaces](docs/INTERFACES.md)
 
+【The purpose of this repository is simply to house algorithms used in VisuReach—algorithms that have long since been thoroughly explored (such as SAT solvers and greedy algorithms)】
+
 PrediLoom is a finite-domain identification algorithm for situations where the number of yes/no questions and interaction rounds is limited. Given a known candidate-attribute matrix, it searches for complementary predicate queries that narrow the candidate set, rather than optimizing each question in isolation. Questions may use a basic predicate or a positive OR of up to three predicates.
 
 ## How it works
